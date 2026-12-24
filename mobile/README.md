@@ -6,7 +6,7 @@ Installs cleanly **alongside** the original Kotlin/Jetpack Compose e-reader (`co
 
 ## Download
 
-Grab the signed installable APK (`vessels-storyboard-rpg-android.apk`, ~88 MB) from the **GitHub Releases** page of this repository.
+Grab the signed, installable APK directly from [`mobile/release/vessels-storyboard-rpg-android.apk`](release/vessels-storyboard-rpg-android.apk) (`~87 MB`, 100% offline — matches the repository's `app/release/app-release.apk` convention).
 
 ## Architecture
 

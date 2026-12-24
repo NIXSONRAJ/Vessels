@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>VESSELS — 16-Bit Animated Graphic Storyboard &amp; RPG</title>
   <meta name="description" content="VESSELS by devil (Nixson): A single night. Seven sins. No sunrise. Experience the complete 18+ psychological horror novella as an animated 16-bit pixel art manga storyboard book, playable top-down RPG open world, and modulated female voice audiobook.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,6 +135,7 @@
               <span id="sb-location-tag" class="pixel-tag">HARRINGTON HOUSE</span>
               <span id="sb-time-tag" class="mono-tag">5:09 AM</span>
               <span id="sb-geok2-tag" class="geok2-tag" aria-label="Geo-K2 electromagnetic reading">0.2 mG</span>
+              <button id="btn-toggle-sb-art" type="button" class="mini-btn sb-collapse-btn" aria-expanded="true" aria-label="Toggle storyboard panel">Hide Art</button>
             </div>
 
             <div class="canvas-stage">
@@ -216,6 +217,13 @@
             <div class="world-viewport">
               <canvas id="world-canvas" width="768" height="480" tabindex="0" aria-label="Interactive 16-bit top-down tile-based RPG map. Use WASD or Arrow keys to move, E or Space to interact, or click tiles to walk."></canvas>
 
+              <!-- PPSSPP Floating Exit/HUD Pill (shown in landscape phone) -->
+              <div class="ppsspp-top-bar" aria-label="Handheld quick menu">
+                <button id="btn-ppsspp-book" type="button" class="psp-pill">← Book</button>
+                <span id="psp-map-badge" class="psp-pill psp-badge">Harrington</span>
+                <span id="psp-geok2-badge" class="psp-pill psp-badge-red">4.9 mG</span>
+              </div>
+
               <!-- On-screen RPG / Manga Dialogue Box -->
               <div id="rpg-dialogue" class="rpg-dialogue" hidden role="region" aria-label="Scene dialogue box">
                 <canvas id="rpg-portrait-canvas" width="96" height="96" aria-hidden="true"></canvas>
@@ -226,20 +234,52 @@
                   </div>
                   <p id="rpg-dialogue-text"></p>
                   <div class="rpg-dialogue-actions">
-                    <button id="btn-rpg-speak" type="button" class="mini-btn">🎙 Voice Beat</button>
-                    <button id="btn-rpg-open-chapter" type="button" class="mini-btn btn-accent-mini">Open Full Chapter →</button>
-                    <button id="btn-rpg-close-dialogue" type="button" class="mini-btn">Close [Esc]</button>
+                    <button id="btn-rpg-speak" type="button" class="mini-btn">🎙 Voice</button>
+                    <button id="btn-rpg-open-chapter" type="button" class="mini-btn btn-accent-mini">Open Chapter →</button>
+                    <button id="btn-rpg-close-dialogue" type="button" class="mini-btn">Close</button>
                   </div>
                 </div>
               </div>
 
-              <!-- Touch / On-screen D-Pad for Mobile & Click Play -->
-              <div class="rpg-dpad" aria-label="Movement controls">
-                <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Walk up">▲</button>
-                <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Walk left">◀</button>
-                <button type="button" class="dpad-btn dpad-act" id="btn-dpad-act" aria-label="Interact">E</button>
-                <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Walk right">▶</button>
-                <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Walk down">▼</button>
+              <!-- PPSSPP Translucent Landscape Thumb Overlays -->
+              <div class="ppsspp-left-pad" aria-label="PSP directional pad">
+                <button type="button" class="psp-d psp-up" data-dir="up" aria-label="Walk up">▲</button>
+                <button type="button" class="psp-d psp-left" data-dir="left" aria-label="Walk left">◀</button>
+                <button type="button" class="psp-d psp-right" data-dir="right" aria-label="Walk right">▶</button>
+                <button type="button" class="psp-d psp-down" data-dir="down" aria-label="Walk down">▼</button>
+              </div>
+              <div class="ppsspp-right-pad" aria-label="PSP action buttons">
+                <button type="button" class="psp-face psp-tri" data-handheld="map" aria-label="Cycle map">△</button>
+                <button type="button" class="psp-face psp-cir" data-handheld="back" aria-label="Back or close">○</button>
+                <button type="button" class="psp-face psp-sq" data-handheld="hour" aria-label="Cycle story hour">□</button>
+                <button type="button" class="psp-face psp-x" data-handheld="act" aria-label="Inspect hotspot">×</button>
+              </div>
+            </div>
+
+            <!-- Game Boy Portrait Bottom Handheld Control Deck -->
+            <div class="gb-deck" aria-label="Game Boy handheld controls">
+              <div class="gb-brand-strip">
+                <span class="gb-led" aria-hidden="true"></span>
+                <span>VESSELS 16-BIT · COLOR</span>
+              </div>
+              <div class="gb-controls-row">
+                <div class="gb-dpad" role="group" aria-label="Directional pad">
+                  <button type="button" class="gb-dir gb-up" data-dir="up" aria-label="Walk up">▲</button>
+                  <button type="button" class="gb-dir gb-left" data-dir="left" aria-label="Walk left">◀</button>
+                  <span class="gb-center" aria-hidden="true"></span>
+                  <button type="button" class="gb-dir gb-right" data-dir="right" aria-label="Walk right">▶</button>
+                  <button type="button" class="gb-dir gb-down" data-dir="down" aria-label="Walk down">▼</button>
+                </div>
+
+                <div class="gb-mid-btns">
+                  <button type="button" class="gb-pill" data-handheld="map"><span>MAP</span></button>
+                  <button type="button" class="gb-pill" data-handheld="hour"><span>HOUR</span></button>
+                </div>
+
+                <div class="gb-ab-btns">
+                  <button type="button" class="gb-round gb-b" data-handheld="back" aria-label="Close or back">B</button>
+                  <button type="button" class="gb-round gb-a" data-handheld="act" aria-label="Inspect or talk">A</button>
+                </div>
               </div>
             </div>
 
@@ -297,8 +337,9 @@
     <!-- ===================== PERSISTENT NARRATION BAR ===================== -->
     <footer class="narration-bar" aria-label="Female voice narration and audio player">
       <div class="nar-left">
+        <canvas id="nar-speaker-portrait" class="nar-speaker-portrait" width="48" height="48" aria-hidden="true"></canvas>
         <button id="btn-nar-prev" type="button" class="nar-btn" aria-label="Previous paragraph">⏮</button>
-        <button id="btn-nar-play" type="button" class="nar-play-btn" aria-label="Play or pause female voice narration">▶</button>
+        <button id="btn-nar-play" type="button" class="nar-play-btn" aria-label="Play or pause multi-voice narration">▶</button>
         <button id="btn-nar-next" type="button" class="nar-btn" aria-label="Next paragraph">⏭</button>
       </div>
 

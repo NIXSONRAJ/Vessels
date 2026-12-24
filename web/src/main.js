@@ -586,6 +586,10 @@ function renderWorldSidebar({ map, phase, phaseMeta }) {
   $('#rpg-map-title').textContent = map.title;
   $('#rpg-map-desc').textContent = map.desc;
   $('#rpg-phase-label').textContent = phaseMeta.label;
+  const pspMap = $('#psp-map-badge');
+  const pspGeo = $('#psp-geok2-badge');
+  if (pspMap) pspMap.textContent = `${map.title.split(' ')[0]} · ${phaseMeta.label.split('·')[0].trim()}`;
+  if (pspGeo) pspGeo.textContent = phaseMeta.geok2;
   const gEl = $('#rpg-geok2');
   gEl.textContent = phaseMeta.geok2;
   gEl.className = 'geok2-tag';
@@ -713,10 +717,16 @@ async function init() {
       $('#nar-engine-badge').textContent = mode === 'neural' ? 'NEURAL · EN-IN' : 'LIVE FEMALE TTS';
       $('#btn-play-chapter-inline').textContent = isPlaying ? '❚❚ Pause Narration' : '▶ Narrate Chapter';
     },
-    onParagraphChange: (pIdx, moodLabel, fx) => {
+    onParagraphChange: (pIdx, moodLabel, fx, speaker) => {
       $('#nar-mood-badge').textContent = moodLabel;
       state.activeFx = fx || 'narrator';
+      updateSpeakerBadge(speaker || 'narrator', moodLabel);
       highlightActiveParagraph(pIdx, true);
+    },
+    onSpeakerChange: (speaker, label, fx) => {
+      $('#nar-mood-badge').textContent = label;
+      state.activeFx = fx || 'narrator';
+      updateSpeakerBadge(speaker || 'narrator', label);
     },
     onProgress: (cur, total) => {
       if (total > 0) {
@@ -738,6 +748,11 @@ async function init() {
   world = new WorldEngine($('#world-canvas'), {
     onMapChange: renderWorldSidebar,
     onAutoPhase: (ph) => { $('#select-world-phase').value = ph; },
+    onUnlockAudio: () => audio.unlockWorldAudio(),
+    onAmbience: (st) => audio.updateWorldAmbience(st),
+    onFootstep: (surf) => audio.playFootstep(surf),
+    onLightning: () => audio.playHorrorSfx('thunder', 0.65),
+    onDrip: () => audio.playDrip(),
     onHotspot: (h) => {
       state.activeHotspot = h;
       const dlg = $('#rpg-dialogue');
@@ -750,6 +765,8 @@ async function init() {
       audio.playHorrorSfx(h.id === 'well' || h.id === 'geok2' ? 'geok2' : h.id === 'mirror' ? 'mirror' : 'heartbeat');
     },
   });
+
+  updateSpeakerBadge('narrator', 'NARRATOR');
 
   applyVisualPrefs();
   renderToc();
@@ -930,8 +947,8 @@ async function init() {
     });
   });
 
-  // Touch / Mouse D-Pad
-  $$('.dpad-btn[data-dir]').forEach((b) => {
+  // Touch / Mouse Handheld D-Pad (shared by Game Boy portrait & PPSSPP landscape)
+  $$('[data-dir]').forEach((b) => {
     const dir = b.dataset.dir;
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); world.setDirInput(dir, true); });
     const stop = () => world.setDirInput(dir, false);
@@ -939,7 +956,29 @@ async function init() {
     b.addEventListener('pointerleave', stop);
     b.addEventListener('pointercancel', stop);
   });
-  $('#btn-dpad-act').addEventListener('click', () => world.interactNearest());
+  $$('[data-handheld]').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      audio.unlockWorldAudio();
+      const act = b.dataset.handheld;
+      if (act === 'act') world.interactNearest();
+      else if (act === 'back') {
+        if (!$('#rpg-dialogue').hidden) closeRpgDialogue();
+        else switchMode('storybook');
+      } else if (act === 'map') world.cycleMap(1);
+      else if (act === 'hour') world.cyclePhase(1);
+    });
+  });
+  $('#btn-ppsspp-book')?.addEventListener('click', () => switchMode('storybook'));
+
+  // Mobile collapsible storyboard art toggle
+  $('#btn-toggle-sb-art')?.addEventListener('click', (e) => {
+    const pane = $('.storyboard-pane');
+    if (!pane) return;
+    const collapsed = pane.classList.toggle('is-collapsed');
+    e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+    e.currentTarget.textContent = collapsed ? 'Show Art' : 'Hide Art';
+  });
 
   // Global keyboard shortcuts
   window.addEventListener('keydown', (e) => {
@@ -955,6 +994,17 @@ async function init() {
       switchMode('world');
     }
   });
+}
+
+function updateSpeakerBadge(speaker, label) {
+  const c = $('#nar-speaker-portrait');
+  if (!c) return;
+  const isCast = Boolean(CHARACTERS[speaker]);
+  const portraitId = isCast ? speaker : 'shiny';
+  const expr = speaker === 'demon' || speaker === 'devil' ? speaker : (state.chapters[state.chIdx]?.id >= 12 && state.chapters[state.chIdx]?.id <= 20 && speaker === 'shiny') ? 'possessed' : 'normal';
+  drawPortrait(c, portraitId, expr);
+  const badge = $('#nar-mood-badge');
+  if (badge && label) badge.textContent = label;
 }
 
 init().catch((err) => {

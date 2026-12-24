@@ -1,194 +1,412 @@
 {
-  "voice": "en-IN-NeerjaExpressiveNeural",
+  "voice": "Multi-Cast Neural (Narrator: Neerja Expressive + 8 Character Voices)",
+  "multivoice": true,
+  "cast": {
+    "narrator": {
+      "voice": "en-IN-NeerjaExpressiveNeural",
+      "label": "NARRATOR"
+    },
+    "nick": {
+      "voice": "en-IN-PrabhatNeural",
+      "label": "NICK MERCER"
+    },
+    "shiny": {
+      "voice": "en-GB-HollieNeural",
+      "label": "SHINY MAGDELENE"
+    },
+    "jane": {
+      "voice": "en-IE-EmilyNeural",
+      "label": "JANE HARRINGTON"
+    },
+    "max": {
+      "voice": "en-GB-OliverNeural",
+      "label": "MAX HARRINGTON"
+    },
+    "kevin": {
+      "voice": "en-US-AndrewNeural",
+      "label": "KEVIN SHELBY"
+    },
+    "ethan": {
+      "voice": "en-US-BrianNeural",
+      "label": "ETHAN GOODMAN"
+    },
+    "cath": {
+      "voice": "en-US-AvaNeural",
+      "label": "CATH VALENTINE"
+    },
+    "devil": {
+      "voice": "en-US-ChristopherNeural",
+      "label": "THE DEVIL"
+    },
+    "demon": {
+      "voice": "en-GB-HollieNeural",
+      "label": "THE DEMON"
+    },
+    "child": {
+      "voice": "en-US-AnaNeural",
+      "label": "EVP \u00b7 CHILD VOICE"
+    }
+  },
   "chapters": {
     "0": {
       "audio": "assets/audio/narration/ch_00.mp3",
       "cues": "assets/audio/narration/ch_00.json",
-      "duration": 25.728,
-      "bytes": 154368,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 25.536,
+      "bytes": 153216,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "1": {
       "audio": "assets/audio/narration/ch_01.mp3",
       "cues": "assets/audio/narration/ch_01.json",
-      "duration": 49.872,
-      "bytes": 299232,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 49.68,
+      "bytes": 298080,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "2": {
       "audio": "assets/audio/narration/ch_02.mp3",
       "cues": "assets/audio/narration/ch_02.json",
-      "duration": 77.688,
-      "bytes": 466128,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 77.52,
+      "bytes": 465120,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "3": {
       "audio": "assets/audio/narration/ch_03.mp3",
       "cues": "assets/audio/narration/ch_03.json",
-      "duration": 136.632,
-      "bytes": 819792,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 142.632,
+      "bytes": 855792,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "4": {
       "audio": "assets/audio/narration/ch_04.mp3",
       "cues": "assets/audio/narration/ch_04.json",
-      "duration": 212.04,
-      "bytes": 1272240,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 210.6,
+      "bytes": 1263600,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "max",
+        "narrator"
+      ]
     },
     "5": {
       "audio": "assets/audio/narration/ch_05.mp3",
       "cues": "assets/audio/narration/ch_05.json",
-      "duration": 466.296,
-      "bytes": 2797776,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 465.312,
+      "bytes": 2791872,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "6": {
       "audio": "assets/audio/narration/ch_06.mp3",
       "cues": "assets/audio/narration/ch_06.json",
-      "duration": 583.128,
-      "bytes": 3498768,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 587.184,
+      "bytes": 3523104,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "ethan",
+        "narrator",
+        "shiny"
+      ]
     },
     "7": {
       "audio": "assets/audio/narration/ch_07.mp3",
       "cues": "assets/audio/narration/ch_07.json",
-      "duration": 473.112,
-      "bytes": 2838672,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 483.24,
+      "bytes": 2899440,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "jane",
+        "kevin",
+        "max",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "8": {
       "audio": "assets/audio/narration/ch_08.mp3",
       "cues": "assets/audio/narration/ch_08.json",
-      "duration": 633.144,
-      "bytes": 3798864,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 642.6,
+      "bytes": 3855600,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "cath",
+        "ethan",
+        "kevin",
+        "max",
+        "narrator",
+        "shiny"
+      ]
     },
     "9": {
       "audio": "assets/audio/narration/ch_09.mp3",
       "cues": "assets/audio/narration/ch_09.json",
-      "duration": 284.904,
-      "bytes": 1709424,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 284.016,
+      "bytes": 1704096,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "10": {
       "audio": "assets/audio/narration/ch_10.mp3",
       "cues": "assets/audio/narration/ch_10.json",
-      "duration": 252.816,
-      "bytes": 1516896,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 262.416,
+      "bytes": 1574496,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "jane",
+        "narrator",
+        "nick"
+      ]
     },
     "11": {
       "audio": "assets/audio/narration/ch_11.mp3",
       "cues": "assets/audio/narration/ch_11.json",
-      "duration": 451.992,
-      "bytes": 2711952,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 450.6,
+      "bytes": 2703600,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "12": {
       "audio": "assets/audio/narration/ch_12.mp3",
       "cues": "assets/audio/narration/ch_12.json",
-      "duration": 1030.44,
-      "bytes": 6182640,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 1046.76,
+      "bytes": 6280560,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "demon",
+        "jane",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "13": {
       "audio": "assets/audio/narration/ch_13.mp3",
       "cues": "assets/audio/narration/ch_13.json",
-      "duration": 485.208,
-      "bytes": 2911248,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 495.792,
+      "bytes": 2974752,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "cath",
+        "ethan",
+        "jane",
+        "kevin",
+        "max",
+        "narrator"
+      ]
     },
     "14": {
       "audio": "assets/audio/narration/ch_14.mp3",
       "cues": "assets/audio/narration/ch_14.json",
-      "duration": 465.096,
-      "bytes": 2790576,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 485.568,
+      "bytes": 2913408,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "ethan",
+        "jane",
+        "kevin",
+        "max",
+        "narrator",
+        "nick"
+      ]
     },
     "15": {
       "audio": "assets/audio/narration/ch_15.mp3",
       "cues": "assets/audio/narration/ch_15.json",
-      "duration": 541.56,
-      "bytes": 3249360,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 573.096,
+      "bytes": 3438576,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "cath",
+        "ethan",
+        "jane",
+        "kevin",
+        "max",
+        "narrator",
+        "nick"
+      ]
     },
     "16": {
       "audio": "assets/audio/narration/ch_16.mp3",
       "cues": "assets/audio/narration/ch_16.json",
-      "duration": 1227.72,
-      "bytes": 7366320,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 1233.912,
+      "bytes": 7403472,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "demon",
+        "ethan",
+        "kevin",
+        "max",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "17": {
       "audio": "assets/audio/narration/ch_17.mp3",
       "cues": "assets/audio/narration/ch_17.json",
-      "duration": 948.528,
-      "bytes": 5691168,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 952.512,
+      "bytes": 5715072,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "ethan",
+        "kevin",
+        "max",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "18": {
       "audio": "assets/audio/narration/ch_18.mp3",
       "cues": "assets/audio/narration/ch_18.json",
-      "duration": 1031.424,
-      "bytes": 6188544,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 1039.056,
+      "bytes": 6234336,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "cath",
+        "jane",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "19": {
       "audio": "assets/audio/narration/ch_19.mp3",
       "cues": "assets/audio/narration/ch_19.json",
-      "duration": 133.128,
-      "bytes": 798768,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 132.72,
+      "bytes": 796320,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "20": {
       "audio": "assets/audio/narration/ch_20.mp3",
       "cues": "assets/audio/narration/ch_20.json",
-      "duration": 1093.32,
-      "bytes": 6559920,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 1130.832,
+      "bytes": 6784992,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "devil",
+        "jane",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "21": {
       "audio": "assets/audio/narration/ch_21.mp3",
       "cues": "assets/audio/narration/ch_21.json",
-      "duration": 737.664,
-      "bytes": 4425984,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 753.0,
+      "bytes": 4518000,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "demon",
+        "devil",
+        "narrator",
+        "nick"
+      ]
     },
     "22": {
       "audio": "assets/audio/narration/ch_22.mp3",
       "cues": "assets/audio/narration/ch_22.json",
-      "duration": 567.36,
-      "bytes": 3404160,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 592.728,
+      "bytes": 3556368,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "ethan",
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "23": {
       "audio": "assets/audio/narration/ch_23.mp3",
       "cues": "assets/audio/narration/ch_23.json",
-      "duration": 575.136,
-      "bytes": 3450816,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 603.6,
+      "bytes": 3621600,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator",
+        "nick",
+        "shiny"
+      ]
     },
     "24": {
       "audio": "assets/audio/narration/ch_24.mp3",
       "cues": "assets/audio/narration/ch_24.json",
-      "duration": 285.312,
-      "bytes": 1711872,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 285.624,
+      "bytes": 1713744,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "max",
+        "narrator"
+      ]
     },
     "25": {
       "audio": "assets/audio/narration/ch_25.mp3",
       "cues": "assets/audio/narration/ch_25.json",
-      "duration": 62.304,
-      "bytes": 373824,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 62.16,
+      "bytes": 372960,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     },
     "26": {
       "audio": "assets/audio/narration/ch_26.mp3",
       "cues": "assets/audio/narration/ch_26.json",
-      "duration": 94.032,
-      "bytes": 564192,
-      "voice": "en-IN-NeerjaExpressiveNeural"
+      "duration": 93.648,
+      "bytes": 561888,
+      "voice": "Multi-Cast Neural (Narrator + 8 Characters)",
+      "multivoice": true,
+      "cast": [
+        "narrator"
+      ]
     }
   }
 }

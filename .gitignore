@@ -1,0 +1,7 @@
+# Local mobile build artifacts & signing keys (never commit generated APKs or keystores)
+mobile/build/
+*.keystore
+*.jks
+__pycache__/
+*.pyc
+.DS_Store

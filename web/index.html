@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VESSELS — 16-Bit Animated Graphic Storyboard &amp; RPG</title>
+  <meta name="description" content="VESSELS by devil (Nixson): A single night. Seven sins. No sunrise. Experience the complete 18+ psychological horror novella as an animated 16-bit pixel art manga storyboard book, playable top-down RPG open world, and modulated female voice audiobook.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#070709">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png">
+</head>
+<body>
+  <a href="#main-stage" class="skip-link visually-hidden">Skip to story stage</a>
+
+  <!-- Drop-down Apple-style Blood Red Bookmark Ribbon (Global) -->
+  <div id="bookmark-ribbon" class="bookmark-ribbon" aria-hidden="true"></div>
+
+  <!-- Live Screen-Reader Announcer -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== COVER / TITLE SCREEN OVERLAY ===================== -->
+  <section id="cover-screen" class="cover-screen" aria-label="VESSELS Title Cover">
+    <canvas id="cover-fx-canvas" class="cover-fx-canvas" aria-hidden="true"></canvas>
+    <div class="cover-backdrop" aria-hidden="true"></div>
+    <div class="cover-content">
+      <div class="cover-art-frame">
+        <picture>
+          <source srcset="assets/images/cover.webp" type="image/webp">
+          <img src="assets/images/cover.jpg" alt="VESSELS cover art showing a haunted young woman with hollow pitch-black eyes beside a carved concentric symbol" width="420" height="746">
+        </picture>
+        <div class="cover-art-vignette" aria-hidden="true"></div>
+        <div class="cover-scanlines" aria-hidden="true"></div>
+      </div>
+
+      <div class="cover-copy">
+        <p class="cover-rating">18+ MATURE HORROR · COMPLETE UNABRIDGED NOVELLA</p>
+        <h1 class="cover-title">VESSELS</h1>
+        <p class="cover-subtitle"><em>A Single Night. Seven Sins. No Sunrise.</em></p>
+        <p class="cover-author">by <strong>devil</strong> <span class="cover-author-note">(Nixson)</span></p>
+        <p class="cover-desc">
+          26,585 words across 27 complete chapters — animated as a 16-bit pixel art manga storyboard book, a playable top-down RPG open world across four haunted locations, and voiced with expressive female narration and live atmospheric score.
+        </p>
+
+        <div class="cover-advisory">
+          <strong>Advisory:</strong> Contains severe psychological horror, graphic violence, manipulation, grief, and supernatural themes. Unedited, full-length edition. Headphones &amp; Dark Mode recommended.
+        </div>
+
+        <div class="cover-actions">
+          <button id="btn-enter-prologue" type="button" class="btn-primary btn-lg">
+            <span class="btn-icon" aria-hidden="true">🩸</span>
+            <span>Enter the Story</span>
+          </button>
+          <button id="btn-enter-world" type="button" class="btn-secondary btn-lg">
+            <span class="btn-icon" aria-hidden="true">🗺</span>
+            <span>Explore Open World</span>
+          </button>
+          <button id="btn-resume-reading" type="button" class="btn-ghost" hidden>
+            Resume Saved Page
+          </button>
+        </div>
+
+        <div class="cover-meta-row">
+          <span>27 Chapters · Full Verbatim</span>
+          <span aria-hidden="true">·</span>
+          <span>16-Bit Sprite Engine</span>
+          <span aria-hidden="true">·</span>
+          <span>Expressive Female Voice</span>
+          <span aria-hidden="true">·</span>
+          <span>Headphones Recommended</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN APPLICATION SHELL ===================== -->
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btn-open-toc" type="button" class="icon-btn" aria-label="Open chapters and table of contents">
+          <span aria-hidden="true">☰</span>
+          <span class="btn-label">Chapters</span>
+        </button>
+        <button id="btn-back-cover" type="button" class="brand-mark" aria-label="Return to title cover">VESSELS</button>
+        <div class="chapter-pill-meta">
+          <span id="hdr-page-label" class="mono-badge">I</span>
+          <span id="hdr-chapter-title" class="hdr-chapter-title">TITLE PAGE</span>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" aria-label="Experience mode">
+        <button type="button" class="mode-btn is-active" data-mode="storybook" aria-pressed="true">
+          <span aria-hidden="true">📖</span><span>Storybook</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="comic" aria-pressed="false">
+          <span aria-hidden="true">🎞</span><span>Manga Grid</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="world" aria-pressed="false">
+          <span aria-hidden="true">🕹</span><span>Open World</span>
+        </button>
+      </nav>
+
+      <div class="top-right">
+        <button id="btn-toggle-bookmark" type="button" class="icon-btn" aria-pressed="false" aria-label="Toggle chapter bookmark ribbon">
+          <span aria-hidden="true">🔖</span>
+          <span class="btn-label visually-hidden-sm">Mark</span>
+        </button>
+        <button id="btn-open-annotations" type="button" class="icon-btn" aria-label="Open highlights, notes, and bookmarks">
+          <span aria-hidden="true">🩸</span>
+          <span id="annotation-count" class="count-badge">0</span>
+        </button>
+        <button id="btn-open-voice" type="button" class="icon-btn" aria-label="Open voice modulation and audio studio">
+          <span aria-hidden="true">🎙</span>
+          <span class="btn-label visually-hidden-sm">Voice</span>
+        </button>
+        <button id="btn-open-settings" type="button" class="icon-btn" aria-label="Open typography and visual preferences">
+          <span aria-hidden="true">Aa</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-stage" class="main-stage" tabindex="-1">
+      <!-- ===== MODE 1: STORYBOOK (Animated Graphic Storyboard + Full Verbatim Page) ===== -->
+      <section id="view-storybook" class="view-storybook" aria-label="Animated graphic storyboard book">
+        <aside class="storyboard-pane" aria-label="Animated manga storyboard panel">
+          <div class="storyboard-frame">
+            <div class="storyboard-hud-top">
+              <span id="sb-location-tag" class="pixel-tag">HARRINGTON HOUSE</span>
+              <span id="sb-time-tag" class="mono-tag">5:09 AM</span>
+              <span id="sb-geok2-tag" class="geok2-tag" aria-label="Geo-K2 electromagnetic reading">0.2 mG</span>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="storyboard-canvas" width="640" height="400" aria-label="Animated 16-bit pixel art manga panel illustrating the current scene"></canvas>
+              <div id="sb-sfx-burst" class="sfx-burst" aria-hidden="true"></div>
+              <div id="sb-caption-box" class="manga-caption-overlay" aria-live="off"></div>
+            </div>
+
+            <div class="storyboard-hud-bottom">
+              <div class="sb-cast-strip" id="sb-cast-strip" aria-label="Characters in scene"></div>
+              <div class="sb-view-actions">
+                <button id="btn-jump-to-world-scene" type="button" class="mini-btn">
+                  Walk Scene in RPG →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-strip-thumbs" id="sb-beat-strip" role="group" aria-label="Scene storyboard beats"></div>
+        </aside>
+
+        <article class="book-pane" aria-label="Storybook chapter text">
+          <div class="book-header">
+            <p id="book-part-kicker" class="book-kicker">FRONT MATTER</p>
+            <h1 id="book-chapter-title" class="book-chapter-title">TITLE PAGE</h1>
+            <div class="book-meta-bar">
+              <span id="book-word-count" class="mono-meta">34 words</span>
+              <span aria-hidden="true">·</span>
+              <span id="book-page-num" class="mono-meta">Page I</span>
+              <span aria-hidden="true">·</span>
+              <button id="btn-play-chapter-inline" type="button" class="inline-link-btn">▶ Narrate Chapter</button>
+            </div>
+          </div>
+
+          <div id="book-paragraphs" class="book-paragraphs font-classic" data-align="left"></div>
+
+          <nav class="chapter-pager" aria-label="Chapter navigation">
+            <button id="btn-prev-chapter" type="button" class="pager-btn">← Previous Page</button>
+            <span id="pager-indicator" class="pager-indicator">I / 27</span>
+            <button id="btn-next-chapter" type="button" class="pager-btn">Next Page →</button>
+          </nav>
+        </article>
+      </section>
+
+      <!-- ===== MODE 2: MANGA GRID (Full Animated Multi-Panel Comic Spread) ===== -->
+      <section id="view-comic" class="view-comic" hidden aria-label="Multi-panel animated manga storyboard grid">
+        <div class="comic-toolbar">
+          <div>
+            <p id="comic-part-kicker" class="book-kicker">CHAPTER SPREAD</p>
+            <h2 id="comic-chapter-title" class="comic-heading">PROLOGUE — THE LEGEND OF THE HOLE</h2>
+          </div>
+          <div class="comic-nav-btns">
+            <button id="btn-comic-prev" type="button" class="pager-btn">← Prev</button>
+            <button id="btn-comic-play" type="button" class="btn-primary">▶ Read Aloud</button>
+            <button id="btn-comic-next" type="button" class="pager-btn">Next →</button>
+          </div>
+        </div>
+        <div id="comic-page-grid" class="comic-page-grid"></div>
+      </section>
+
+      <!-- ===== MODE 3: PLAYABLE 16-BIT TOP-DOWN TILE-BASED OPEN WORLD RPG ===== -->
+      <section id="view-world" class="view-world" hidden aria-label="Playable 16-bit top-down RPG open world">
+        <div class="world-layout">
+          <div class="world-canvas-shell">
+            <div class="world-hud-top">
+              <div class="world-map-tabs" role="tablist" aria-label="Open world locations">
+                <button type="button" class="map-tab is-active" data-map="harrington" role="tab" aria-selected="true">Harrington House</button>
+                <button type="button" class="map-tab" data-map="garden" role="tab" aria-selected="false">Garden &amp; Basement</button>
+                <button type="button" class="map-tab" data-map="varadan" role="tab" aria-selected="false">Varadan Estate</button>
+                <button type="button" class="map-tab" data-map="apartment" role="tab" aria-selected="false">Nick's Apt</button>
+                <button type="button" class="map-tab" data-map="mirror" role="tab" aria-selected="false">Mirror World</button>
+              </div>
+              <div class="world-status-strip">
+                <span id="rpg-geok2" class="geok2-tag">0.3 mG</span>
+                <span id="rpg-phase-label" class="mono-tag">Night · 11:30 PM</span>
+              </div>
+            </div>
+
+            <div class="world-viewport">
+              <canvas id="world-canvas" width="768" height="480" tabindex="0" aria-label="Interactive 16-bit top-down tile-based RPG map. Use WASD or Arrow keys to move, E or Space to interact, or click tiles to walk."></canvas>
+
+              <!-- On-screen RPG / Manga Dialogue Box -->
+              <div id="rpg-dialogue" class="rpg-dialogue" hidden role="region" aria-label="Scene dialogue box">
+                <canvas id="rpg-portrait-canvas" width="96" height="96" aria-hidden="true"></canvas>
+                <div class="rpg-dialogue-body">
+                  <div class="rpg-dialogue-head">
+                    <strong id="rpg-speaker">NICK MERCER</strong>
+                    <span id="rpg-dialogue-time" class="mono-tag">5:09 AM</span>
+                  </div>
+                  <p id="rpg-dialogue-text"></p>
+                  <div class="rpg-dialogue-actions">
+                    <button id="btn-rpg-speak" type="button" class="mini-btn">🎙 Voice Beat</button>
+                    <button id="btn-rpg-open-chapter" type="button" class="mini-btn btn-accent-mini">Open Full Chapter →</button>
+                    <button id="btn-rpg-close-dialogue" type="button" class="mini-btn">Close [Esc]</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Touch / On-screen D-Pad for Mobile & Click Play -->
+              <div class="rpg-dpad" aria-label="Movement controls">
+                <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Walk up">▲</button>
+                <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Walk left">◀</button>
+                <button type="button" class="dpad-btn dpad-act" id="btn-dpad-act" aria-label="Interact">E</button>
+                <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Walk right">▶</button>
+                <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Walk down">▼</button>
+              </div>
+            </div>
+
+            <div class="world-controls-bar">
+              <div class="world-key-hints">
+                <span><kbd>WASD</kbd>/<kbd>Arrows</kbd> Walk</span>
+                <span><kbd>E</kbd>/<kbd>Space</kbd> Inspect Hotspot</span>
+                <span>Click floor to walk</span>
+              </div>
+              <div class="world-char-picker">
+                <label for="select-player-char">Play as:</label>
+                <select id="select-player-char">
+                  <option value="nick">Nick Mercer</option>
+                  <option value="shiny">Shiny Magdelene</option>
+                  <option value="jane">Jane Harrington</option>
+                  <option value="max">Max Harrington</option>
+                  <option value="kevin">Kevin Shelby</option>
+                  <option value="ethan">Ethan Goodman</option>
+                  <option value="cath">Cath Valentine</option>
+                </select>
+                <label for="select-world-phase">Story Hour:</label>
+                <select id="select-world-phase">
+                  <option value="before">Before Dark (Day/Dusk)</option>
+                  <option value="possession">11:15 PM · Possession</option>
+                  <option value="storm" selected>11:30 PM · Cyclone &amp; Fall</option>
+                  <option value="wrath">12:31 AM · Wrath</option>
+                  <option value="envy">02:43 AM · Envy</option>
+                  <option value="sloth">03:22 AM · Sloth</option>
+                  <option value="greed">04:34 AM · Greed &amp; Lust</option>
+                  <option value="mirror">04:58 AM · Mirror World</option>
+                  <option value="hole">06:01 AM · The Hole</option>
+                  <option value="epilogue">Epilogue · Two Months Later</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <aside class="world-sidebar" aria-label="Location dossier and hotspots">
+            <h2 id="rpg-map-title" class="sidebar-heading">Harrington House</h2>
+            <p id="rpg-map-desc" class="sidebar-desc">
+              Walk room-to-room through the trapped house: the hallway mirror, the kitchen Geo-K2 table, Nick's study, the master bedroom with the wedged chair, Kevin's desk, and the bathroom tub.
+            </p>
+            <h3 class="sidebar-subhead">Scene Hotspots</h3>
+            <ul id="rpg-hotspot-list" class="hotspot-list"></ul>
+            <h3 class="sidebar-subhead">Connected Exits</h3>
+            <ul id="rpg-exit-list" class="hotspot-list"></ul>
+            <div class="sidebar-tip">
+              <strong>Sync with Voice:</strong> Selecting a hotspot speaks the scene aloud and opens its exact chapter in the Storyboard Book.
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== PERSISTENT NARRATION BAR ===================== -->
+    <footer class="narration-bar" aria-label="Female voice narration and audio player">
+      <div class="nar-left">
+        <button id="btn-nar-prev" type="button" class="nar-btn" aria-label="Previous paragraph">⏮</button>
+        <button id="btn-nar-play" type="button" class="nar-play-btn" aria-label="Play or pause female voice narration">▶</button>
+        <button id="btn-nar-next" type="button" class="nar-btn" aria-label="Next paragraph">⏭</button>
+      </div>
+
+      <div class="nar-center">
+        <div class="nar-status-row">
+          <span id="nar-engine-badge" class="voice-badge">NEURAL · EN-IN</span>
+          <span id="nar-mood-badge" class="mood-badge">CHILLING DREAD</span>
+          <span id="nar-current-label" class="nar-current-label">Press Play to hear the story narrated aloud…</span>
+          <span id="nar-timecode" class="mono-meta">0:00 / 0:00</span>
+        </div>
+        <div class="nar-waveform-wrap">
+          <input id="nar-scrubber" type="range" min="0" max="1000" value="0" aria-label="Chapter narration scrubber">
+        </div>
+      </div>
+
+      <div class="nar-right">
+        <button id="btn-toggle-music" type="button" class="nar-btn" aria-pressed="true" aria-label="Toggle atmospheric score">♫</button>
+        <button id="btn-toggle-sfx" type="button" class="nar-btn" aria-pressed="true" aria-label="Toggle horror foley effects">⚡</button>
+        <button id="btn-toggle-auto" type="button" class="nar-btn is-active" aria-pressed="true" aria-label="Toggle auto-advance chapters">⟳</button>
+      </div>
+
+      <!-- Subtle 3px chapter reading progress bar (inspired by original Android Mini-Scrubber) -->
+      <div class="mini-scrubber" aria-hidden="true">
+        <div id="mini-scrubber-fill" class="mini-scrubber-fill"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== NATIVE MODALS (<dialog>) ===================== -->
+
+  <!-- 1. Table of Contents / Chapters Dialog -->
+  <dialog id="dlg-toc" class="vessels-dialog dlg-drawer" aria-labelledby="dlg-toc-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="dlg-toc-title">Table of Contents</h1>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close chapters">✕</button></form>
+    </div>
+    <p class="dlg-sub">All 27 unabridged sections · 26,585 words verbatim from the manuscript.</p>
+    <ol id="toc-list" class="toc-list"></ol>
+  </dialog>
+
+  <!-- 2. Voice Modulation & Sensory Studio Dialog -->
+  <dialog id="dlg-voice" class="vessels-dialog" aria-labelledby="dlg-voice-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="dlg-voice-title">Voice Modulation &amp; Audio Studio</h1>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close voice studio">✕</button></form>
+    </div>
+
+    <div class="studio-grid">
+      <div class="control-group">
+        <label for="voice-engine-select">Narration Engine</label>
+        <select id="voice-engine-select">
+          <option value="auto">Studio Neural Female (Recommended · en-IN Neerja Expressive)</option>
+          <option value="webspeech">Live Browser Female TTS (Multi-Accent Instant)</option>
+        </select>
+        <p id="voice-engine-hint" class="field-hint">Uses pre-synthesized expressive neural MP3 narration with live Devil/Demon/Mirror Web Audio processing. Falls back automatically if a chapter file isn't available.</p>
+      </div>
+
+      <div class="control-group" id="webspeech-voice-wrap">
+        <label for="webspeech-voice-select">Female Voice &amp; Accent (Live TTS)</label>
+        <select id="webspeech-voice-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="voice-preset-select">Horror Modulation Preset</label>
+        <select id="voice-preset-select">
+          <option value="cinematic">Cinematic Chilling Storyteller (Dynamic Pitch/Rate + FX)</option>
+          <option value="whisper">Midnight Whisper (Slower, Deeper, Intimate)</option>
+          <option value="dossier">Cold Dossier (Measured, Restrained, Analytical)</option>
+          <option value="natural">Natural Reading (Minimal Processing)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="slider-voice-rate">Narration Speed <span id="val-voice-rate" class="mono-meta">1.00×</span></label>
+        <input id="slider-voice-rate" type="range" min="0.72" max="1.35" step="0.02" value="1.00">
+      </div>
+
+      <div class="control-group">
+        <label for="slider-voice-vol">Voice Volume <span id="val-voice-vol" class="mono-meta">95%</span></label>
+        <input id="slider-voice-vol" type="range" min="0" max="1" step="0.05" value="0.95">
+      </div>
+
+      <div class="control-group">
+        <label for="slider-music-vol">Atmospheric Score (Original Drone) <span id="val-music-vol" class="mono-meta">35%</span></label>
+        <input id="slider-music-vol" type="range" min="0" max="1" step="0.05" value="0.35">
+      </div>
+
+      <div class="control-group">
+        <label for="slider-sfx-vol">Horror Foley &amp; Room FX <span id="val-sfx-vol" class="mono-meta">60%</span></label>
+        <input id="slider-sfx-vol" type="range" min="0" max="1" step="0.05" value="0.60">
+      </div>
+
+      <div class="control-group check-row">
+        <input id="chk-ducking" type="checkbox" checked>
+        <label for="chk-ducking">Auto-duck atmospheric music when narrator speaks</label>
+      </div>
+      <div class="control-group check-row">
+        <input id="chk-entity-fx" type="checkbox" checked>
+        <label for="chk-entity-fx">Haunted reverb / low modulation for Devil, Demon &amp; Mirror lines</label>
+      </div>
+    </div>
+
+    <div class="sfx-test-row">
+      <button type="button" class="mini-btn" data-sfx-test="geok2">Test Geo-K2</button>
+      <button type="button" class="mini-btn" data-sfx-test="thunder">Test Thunder</button>
+      <button type="button" class="mini-btn" data-sfx-test="mirror">Test Mirror Crack</button>
+      <button type="button" class="mini-btn" data-sfx-test="heartbeat">Test Heartbeat</button>
+      <button type="button" class="mini-btn" data-sfx-test="page">Test Page Turn</button>
+    </div>
+  </dialog>
+
+  <!-- 3. Typography & Visual Preferences Dialog -->
+  <dialog id="dlg-settings" class="vessels-dialog" aria-labelledby="dlg-settings-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="dlg-settings-title">Reading &amp; Visual Suite</h1>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close settings">✕</button></form>
+    </div>
+    <div class="studio-grid">
+      <div class="control-group">
+        <label for="pref-theme">Atmosphere Theme</label>
+        <select id="pref-theme">
+          <option value="dark">Obsidian Dark (Recommended A24 Mode)</option>
+          <option value="sepia">Aged Dossier (Eye Protection Sepia)</option>
+          <option value="light">Parchment Light</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="pref-font">Typography</label>
+        <select id="pref-font">
+          <option value="classic">Classic (Literata Serif)</option>
+          <option value="modern">Modern (Clean Sans-Serif)</option>
+          <option value="dossier">Dossier (Courier Prime Typewriter)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="pref-fontsize">Text Size <span id="val-fontsize" class="mono-meta">18px</span></label>
+        <input id="pref-fontsize" type="range" min="15" max="24" step="1" value="18">
+      </div>
+      <div class="control-group">
+        <label for="pref-linespace">Line Spacing <span id="val-linespace" class="mono-meta">1.8</span></label>
+        <input id="pref-linespace" type="range" min="1.45" max="2.2" step="0.05" value="1.8">
+      </div>
+      <div class="control-group">
+        <label for="pref-align">Text Alignment</label>
+        <select id="pref-align">
+          <option value="left">Left</option>
+          <option value="justify">Justified</option>
+        </select>
+      </div>
+      <div class="control-group check-row">
+        <input id="pref-scanlines" type="checkbox" checked>
+        <label for="pref-scanlines">Subtle CRT / comic screentone grain on pixel art</label>
+      </div>
+      <div class="control-group check-row">
+        <input id="pref-auto-scroll" type="checkbox" checked>
+        <label for="pref-auto-scroll">Auto-scroll story to currently narrated paragraph</label>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Deep Navigator / Annotations Drawer -->
+  <dialog id="dlg-annotations" class="vessels-dialog dlg-drawer" aria-labelledby="dlg-ann-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="dlg-ann-title">Blood Marks &amp; Deep Navigator</h1>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close annotations">✕</button></form>
+    </div>
+    <p class="dlg-sub">Click any paragraph in the book to highlight in blood red, attach a note, or narrate from that exact line.</p>
+    <div id="annotations-list" class="annotations-list"></div>
+  </dialog>
+
+  <!-- 5. Paragraph Action Sheet Dialog -->
+  <dialog id="dlg-para-action" class="vessels-dialog" aria-labelledby="dlg-para-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="dlg-para-title">Paragraph Inspector</h1>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close paragraph inspector">✕</button></form>
+    </div>
+    <blockquote id="para-action-quote" class="para-quote"></blockquote>
+    <div class="para-quick-actions">
+      <button id="btn-para-speak" type="button" class="btn-primary">🎙 Narrate From Here</button>
+      <button id="btn-para-highlight" type="button" class="btn-secondary">🩸 Toggle Blood Highlight</button>
+    </div>
+    <div class="control-group">
+      <label for="para-note-input">Inline Note / Comment</label>
+      <textarea id="para-note-input" rows="3" placeholder="Record a clue, theory, or note on this passage…"></textarea>
+    </div>
+    <div class="para-save-row">
+      <button id="btn-para-delete-note" type="button" class="btn-ghost">Remove Note</button>
+      <button id="btn-para-save-note" type="button" class="btn-primary">Save Note</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

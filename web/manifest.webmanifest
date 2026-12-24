@@ -1,0 +1,26 @@
+{
+  "name": "VESSELS — Graphic Storyboard & 16-Bit RPG",
+  "short_name": "VESSELS",
+  "description": "A Single Night. Seven Sins. No Sunrise. Unabridged 18+ psychological horror novella, animated 16-bit manga storyboard, playable top-down RPG open world, and expressive female voice audiobook.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "categories": ["books", "entertainment", "games"],
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
